@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- The download link of the Instagram bio, stories and other apps that refuse a direct Play link (owner, 2026-12-13; new look 2026-12-31).
-     Android: opens the Play Store app itself at once (intent with a web fallback); this page is what stays behind it, and the way on when the store did not open.
-     Anything else (iPhone, computer) stays here: the app is Android only.
+     Nothing opens by itself (owner, 2026-12-31): the visitor sees the app's name and chooses, either on to Google Play or copy the name and search for it.
+     On Android the button opens the Play Store app itself (intent with a web fallback).
      ?s=<source> (letters, digits, - and _ only) is passed to Play as utm_source, so installs per source show in Play Console.
      One file, nothing loaded from outside: it must open fast inside Instagram. -->
 <style>
@@ -43,10 +43,12 @@
   .btn svg{width:22px;height:22px;fill:#fff;flex:none}
   .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;font-size:13px;color:#e9def7}
   .facts span:before{content:"✓";color:#ff8dbe;font-weight:700;margin-inline-end:5px}
-  .copy{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid #ffffff2e;border-radius:14px;background:#ffffff0f;color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
-  .hint{margin-top:16px;font-size:13px}.hint+.copy{margin-top:8px}
+  .copy{min-height:46px;padding:0 16px;border:0;border-radius:13px;background:#fff;color:#2a1250;font:700 14px inherit;font-family:inherit;cursor:pointer;flex:none}
+  .hint{margin-top:20px;font-size:14px}
+  .name{display:flex;align-items:center;gap:8px;width:100%;margin-top:9px;padding:6px;padding-inline-start:16px;border:1px solid #ffffff2e;border-radius:18px;background:#ffffff0f}
+  .name bdi{flex:1;min-width:0;text-align:start;font-weight:700;font-size:15px;line-height:1.35;user-select:all;-webkit-user-select:all}
   .btn:focus-visible,.copy:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  @media (max-height:640px){.scene{height:158px;transform:scale(.72);transform-origin:top}h1{font-size:20px;margin-top:10px}.id{margin-top:6px}}
+  @media (max-height:640px){.scene{height:158px;transform:scale(.72);transform-origin:top}h1{font-size:20px;margin-top:10px}.id{margin-top:6px}.facts{display:none}.hint{margin-top:14px}}
   @media (prefers-reduced-motion:reduce){.tap,.fly,.note{animation:none}.note{opacity:1}.fly{transform:translate(82px,-58px) scale(1.35)}}
 </style>
 </head>
@@ -62,8 +64,9 @@
   <p id="d">ذكرياتكما ورسائلكما وألعابكما وأفلامكما في مكان واحد.</p>
   <a id="go" class="btn" href="https://play.google.com/store/apps/details?id=com.twin.ourloveworld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.600v18.800c0 1.100 1.200 1.700 2.100 1.100l14-9.400c.8-.5.8-1.700 0-2.200l-14-9.400C6.200.9 5 1.500 5 2.600Z"/></svg><span id="b">حمّلاه من Google Play</span></a>
   <div class="facts"><span id="f1">تحميل مجاني</span><span id="f2">بلا إعلانات</span><span id="f3">لشخصين فقط</span></div>
-  <p class="hint" id="h">لم يُفتح المتجر؟ انسخ الرابط وافتحه في المتصفح.</p>
-  <button class="copy" id="c" type="button">نسخ الرابط</button>
+  <p class="hint" id="h">أو انسخ الاسم وابحث عنه في Google Play:</p>
+  <div class="name"><bdi dir="ltr" id="n">Twin – Couples App &amp; Games</bdi><button class="copy" id="c" type="button">نسخ الاسم</button></div>
+  <p class="hint" id="x" hidden></p>
 </main>
 <script>
 (function () {
@@ -78,10 +81,10 @@
     : web;
   // the words: Arabic unless the phone speaks one of the app's other languages
   var T = {
-    ar: ['عالم صغير لكما وحدكما', 'ذكرياتكما ورسائلكما وألعابكما وأفلامكما في مكان واحد.', 'حمّلاه من Google Play', 'تحميل مجاني', 'بلا إعلانات', 'لشخصين فقط', 'لم يُفتح المتجر؟ انسخ الرابط وافتحه في المتصفح.', 'نسخ الرابط', 'نُسخ الرابط ✓', 'التطبيق متوفر على هواتف أندرويد فقط حاليًا.'],
-    en: ['A little world for just the two of you', 'Your memories, messages, games and movies in one place.', 'Get it on Google Play', 'Free download', 'No ads', 'Just for two', 'Store didn’t open? Copy the link and open it in your browser.', 'Copy link', 'Link copied ✓', 'For now, the app is available on Android phones only.'],
-    fr: ['Un petit monde rien que pour vous deux', 'Vos souvenirs, messages, jeux et films au même endroit.', 'Télécharger sur Google Play', 'Téléchargement gratuit', 'Sans publicité', 'Pour deux', 'Le Play Store ne s’ouvre pas ? Copiez le lien et ouvrez-le dans votre navigateur.', 'Copier le lien', 'Lien copié ✓', 'Pour l’instant, l’application est disponible uniquement sur Android.'],
-    ru: ['Маленький мир только для вас двоих', 'Ваши воспоминания, сообщения, игры и фильмы в одном месте.', 'Скачать в Google Play', 'Скачать бесплатно', 'Без рекламы', 'Только для двоих', 'Магазин не открылся? Скопируйте ссылку и откройте её в браузере.', 'Скопировать ссылку', 'Ссылка скопирована ✓', 'Пока приложение доступно только на Android.']
+    ar: ['عالم صغير لكما وحدكما', 'ذكرياتكما ورسائلكما وألعابكما وأفلامكما في مكان واحد.', 'حمّلاه من Google Play', 'تحميل مجاني', 'بلا إعلانات', 'لشخصين فقط', 'أو انسخ الاسم وابحث عنه في Google Play:', 'نسخ الاسم', 'نُسخ ✓', 'التطبيق متوفر على هواتف أندرويد فقط حاليًا.'],
+    en: ['A little world for just the two of you', 'Your memories, messages, games and movies in one place.', 'Get it on Google Play', 'Free download', 'No ads', 'Just for two', 'Or copy the name and search for it on Google Play:', 'Copy name', 'Copied ✓', 'For now, the app is available on Android phones only.'],
+    fr: ['Un petit monde rien que pour vous deux', 'Vos souvenirs, messages, jeux et films au même endroit.', 'Télécharger sur Google Play', 'Téléchargement gratuit', 'Sans publicité', 'Pour deux', 'Ou copiez le nom et cherchez-le sur Google Play :', 'Copier', 'Copié ✓', 'Pour l’instant, l’application est disponible uniquement sur Android.'],
+    ru: ['Маленький мир только для вас двоих', 'Ваши воспоминания, сообщения, игры и фильмы в одном месте.', 'Скачать в Google Play', 'Скачать бесплатно', 'Без рекламы', 'Только для двоих', 'Или скопируйте название и найдите его в Google Play:', 'Копировать', 'Готово ✓', 'Пока приложение доступно только на Android.']
   };
   var lang = (navigator.language || 'ar').slice(0, 2).toLowerCase();
   var w = T[lang] || (lang === 'ar' ? T.ar : T.en);
@@ -89,18 +92,18 @@
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   ['t', 'd', 'b', 'f1', 'f2', 'f3', 'h', 'c'].forEach(function (id, i) { $(id).textContent = w[i]; });
-  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) $('h').textContent = w[9];
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) { $('x').hidden = false; $('x').textContent = w[9]; }
   $('go').href = target;
+  var name = 'Twin – Couples App & Games';
   $('c').onclick = function () {
     var done = function () { $('c').textContent = w[8]; setTimeout(function () { $('c').textContent = w[7]; }, 2500); };
     var old = function () { // the browsers inside other apps often refuse the clipboard API
-      var a = document.createElement('textarea'); a.value = web; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+      var a = document.createElement('textarea'); a.value = name; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select();
       var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove();
-      if (ok) done(); else window.prompt(w[7], web);
+      if (ok) done(); else window.prompt(w[7], name);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(web).then(done, old); else old();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(name).then(done, old); else old();
   };
-  if (android) location.replace(target);
 })();
 </script>
 </body>
