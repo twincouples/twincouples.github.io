@@ -2,36 +2,72 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0c33">
 <title>Twin – Couples App &amp; Games · تحميل التطبيق</title>
 <meta name="description" content="Twin – Couples App &amp; Games: مساحة خاصة لشخصين. حمّل التطبيق من Google Play.">
 <meta property="og:title" content="Twin – Couples App &amp; Games">
 <meta property="og:description" content="مساحة خاصة لشخصين: ذكريات ورسائل وألعاب وعالم يكبر معكما.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<!-- Download link for Instagram stories and other apps that refuse a direct Play link (owner, 2026-12-13).
-     Android: opens the Play Store app itself (intent with a web fallback); anything else goes to the Play web page.
-     ?s=<source> (letters, digits, - and _ only) is passed to Play as utm_source, so installs per source show in Play Console. -->
+<!-- The download link of the Instagram bio, stories and other apps that refuse a direct Play link (owner, 2026-12-13; new look 2026-12-31).
+     Android: opens the Play Store app itself at once (intent with a web fallback); this page is what stays behind it, and the way on when the store did not open.
+     Anything else (iPhone, computer) stays here: the app is Android only.
+     ?s=<source> (letters, digits, - and _ only) is passed to Play as utm_source, so installs per source show in Play Console.
+     One file, nothing loaded from outside: it must open fast inside Instagram. -->
 <style>
-  html,body{margin:0;height:100%;background:#0a0b1e;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
-  .box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;gap:14px}
-  .logo{width:84px;height:84px}
-  h1{font-size:22px;margin:4px 0 0}
-  p{margin:0;color:#c9c9e3;font-size:15px;line-height:1.6}
-  .btn{display:inline-block;margin-top:10px;padding:14px 28px;border-radius:999px;background:#ff8aa8;color:#0a0b1e;font-weight:700;font-size:17px;text-decoration:none}
-  .small{font-size:13px;color:#8d8db0}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#0f0720;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-text-size-adjust:100%}
+  body{background:radial-gradient(90% 45% at 85% 0,#9b5cf066,transparent 70%),radial-gradient(90% 45% at 5% 45%,#ff5fa24d,transparent 70%),linear-gradient(#2a1250,#1a0c33 50%,#0f0720);background-attachment:fixed}
+  main{min-height:100vh;min-height:100svh;max-width:430px;margin:auto;padding:20px 22px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .scene{position:relative;width:300px;height:216px;direction:ltr;flex:none}
+  .ph{position:absolute;top:8px;width:104px;height:200px;border-radius:22px;background:#150a2a;border:3px solid #ffffff2e;box-shadow:0 18px 40px #0009;overflow:hidden;padding:26px 8px 8px}
+  .ph:before{content:"";position:absolute;top:8px;left:50%;width:26px;height:5px;margin-left:-13px;border-radius:3px;background:#ffffff33}
+  .ph i{display:block;border-radius:9px;background:#ffffff14;margin-bottom:7px}
+  .a{left:14px;transform:rotate(-7deg)}.b{right:14px;transform:rotate(7deg)}
+  .tap{height:62px!important;background:linear-gradient(135deg,#ff6baa,#a855e0)!important;display:grid!important;place-items:center;animation:tap 3.6s infinite}
+  .note{height:40px!important;background:#fff!important;display:flex!important;align-items:center;gap:6px;padding:0 8px;opacity:0;animation:note 3.6s infinite}
+  .note u{flex:1;height:6px;border-radius:3px;background:#2a125033}
+  svg.h{fill:#fff}
+  .fly{position:absolute;left:52px;top:74px;width:34px;height:34px;fill:#ff5fa2;filter:drop-shadow(0 4px 12px #ff5fa2aa);animation:fly 3.6s infinite}
+  @keyframes tap{0%,8%,100%{transform:none}14%{transform:scale(.9)}20%{transform:none}}
+  @keyframes fly{0%,16%{transform:none;opacity:0}22%{transform:translate(4px,-16px) scale(1);opacity:1}38%{transform:translate(82px,-58px) scale(1.35)}54%{transform:translate(160px,-22px) scale(.9);opacity:1}60%,100%{transform:translate(162px,-14px) scale(.3);opacity:0}}
+  @keyframes note{0%,55%{transform:translateY(-14px);opacity:0}63%,94%{transform:none;opacity:1}100%{opacity:0}}
+  .id{display:flex;align-items:center;gap:12px;margin-top:16px;direction:ltr}
+  .id img{width:58px;height:58px;border-radius:15px;box-shadow:0 8px 22px #0007}
+  .id b{font-size:27px;line-height:1.1;display:block;text-align:left}.id span{font-size:13px;color:#d9c8f2}
+  h1{font-size:23px;line-height:1.45;margin:16px 0 4px;text-wrap:balance}
+  p{margin:0;color:#d9cdec;font-size:15px;line-height:1.7;text-wrap:balance}
+  .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;margin-top:18px;border-radius:20px;background:linear-gradient(100deg,#ff6baa,#e8479f 55%,#a855e0);color:#fff;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 12px 30px #e8479f66}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:22px;height:22px;fill:#fff;flex:none}
+  .facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;font-size:13px;color:#e9def7}
+  .facts span:before{content:"✓";color:#ff8dbe;font-weight:700;margin-inline-end:5px}
+  .copy{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid #ffffff2e;border-radius:14px;background:#ffffff0f;color:#fff;font:600 14px inherit;font-family:inherit;cursor:pointer}
+  .hint{margin-top:16px;font-size:13px}.hint+.copy{margin-top:8px}
+  .btn:focus-visible,.copy:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (max-height:640px){.scene{height:158px;transform:scale(.72);transform-origin:top}h1{font-size:20px;margin-top:10px}.id{margin-top:6px}}
+  @media (prefers-reduced-motion:reduce){.tap,.fly,.note{animation:none}.note{opacity:1}.fly{transform:translate(82px,-58px) scale(1.35)}}
 </style>
 </head>
 <body>
-<main class="box">
-  <img class="logo" src="favicon.svg" alt="Twin">
-  <h1>Twin – Couples App &amp; Games</h1>
-  <p>جارٍ فتح Google Play…<br><span class="small">Opening Google Play…</span></p>
-  <a id="go" class="btn" href="https://play.google.com/store/apps/details?id=com.twin.ourloveworld">حمّل من Google Play</a>
-  <p class="small">إن لم يُفتح المتجر تلقائيًا، اضغط الزر.</p>
+<main>
+  <div class="scene" aria-hidden="true">
+    <div class="ph a"><i class="tap"><svg class="h" width="30" height="30" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5.500 5.500 0 0 1 10-3.200A5.500 5.500 0 0 1 22 8c0 4-3 7.500-10 13Z"/></svg></i><i style="height:26px"></i><i style="height:26px;width:70%"></i></div>
+    <div class="ph b"><i class="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="#ff5fa2"><path d="M12 21C5 15.500 2 12 2 8a5.500 5.500 0 0 1 10-3.200A5.500 5.500 0 0 1 22 8c0 4-3 7.500-10 13Z"/></svg><u></u></i><i style="height:48px"></i><i style="height:26px"></i></div>
+    <svg class="fly" viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12 2 8a5.500 5.500 0 0 1 10-3.200A5.500 5.500 0 0 1 22 8c0 4-3 7.500-10 13Z"/></svg>
+  </div>
+  <div class="id"><img src="data:image/webp;base64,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" alt="Twin" width="58" height="58"><div><b>Twin</b><span>Couples App &amp; Games</span></div></div>
+  <h1 id="t">عالم صغير لكما وحدكما</h1>
+  <p id="d">ذكرياتكما ورسائلكما وألعابكما وأفلامكما في مكان واحد.</p>
+  <a id="go" class="btn" href="https://play.google.com/store/apps/details?id=com.twin.ourloveworld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.600v18.800c0 1.100 1.200 1.700 2.100 1.100l14-9.400c.8-.5.8-1.700 0-2.200l-14-9.400C6.200.9 5 1.500 5 2.600Z"/></svg><span id="b">حمّلاه من Google Play</span></a>
+  <div class="facts"><span id="f1">تحميل مجاني</span><span id="f2">بلا إعلانات</span><span id="f3">لشخصين فقط</span></div>
+  <p class="hint" id="h">لم يُفتح المتجر؟ انسخ الرابط وافتحه في المتصفح.</p>
+  <button class="copy" id="c" type="button">نسخ الرابط</button>
 </main>
 <script>
 (function () {
+  var $ = function (id) { return document.getElementById(id); };
   var pkg = 'com.twin.ourloveworld';
   var m = /[?&]s=([A-Za-z0-9_-]{1,40})/.exec(location.search);
   var ref = 'utm_source=' + (m ? m[1] : 'site') + '&utm_medium=link';
@@ -40,9 +76,31 @@
   var target = android
     ? 'intent://details?id=' + pkg + '&referrer=' + encodeURIComponent(ref) + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end'
     : web;
-  var go = document.getElementById('go');
-  go.href = target;
-  location.replace(target);
+  // the words: Arabic unless the phone speaks one of the app's other languages
+  var T = {
+    ar: ['عالم صغير لكما وحدكما', 'ذكرياتكما ورسائلكما وألعابكما وأفلامكما في مكان واحد.', 'حمّلاه من Google Play', 'تحميل مجاني', 'بلا إعلانات', 'لشخصين فقط', 'لم يُفتح المتجر؟ انسخ الرابط وافتحه في المتصفح.', 'نسخ الرابط', 'نُسخ الرابط ✓', 'التطبيق متوفر على هواتف أندرويد فقط حاليًا.'],
+    en: ['A little world for just the two of you', 'Your memories, messages, games and movies in one place.', 'Get it on Google Play', 'Free download', 'No ads', 'Just for two', 'Store didn’t open? Copy the link and open it in your browser.', 'Copy link', 'Link copied ✓', 'For now, the app is available on Android phones only.'],
+    fr: ['Un petit monde rien que pour vous deux', 'Vos souvenirs, messages, jeux et films au même endroit.', 'Télécharger sur Google Play', 'Téléchargement gratuit', 'Sans publicité', 'Pour deux', 'Le Play Store ne s’ouvre pas ? Copiez le lien et ouvrez-le dans votre navigateur.', 'Copier le lien', 'Lien copié ✓', 'Pour l’instant, l’application est disponible uniquement sur Android.'],
+    ru: ['Маленький мир только для вас двоих', 'Ваши воспоминания, сообщения, игры и фильмы в одном месте.', 'Скачать в Google Play', 'Скачать бесплатно', 'Без рекламы', 'Только для двоих', 'Магазин не открылся? Скопируйте ссылку и откройте её в браузере.', 'Скопировать ссылку', 'Ссылка скопирована ✓', 'Пока приложение доступно только на Android.']
+  };
+  var lang = (navigator.language || 'ar').slice(0, 2).toLowerCase();
+  var w = T[lang] || (lang === 'ar' ? T.ar : T.en);
+  if (w === T.ar) lang = 'ar'; else if (!T[lang]) lang = 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  ['t', 'd', 'b', 'f1', 'f2', 'f3', 'h', 'c'].forEach(function (id, i) { $(id).textContent = w[i]; });
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) $('h').textContent = w[9];
+  $('go').href = target;
+  $('c').onclick = function () {
+    var done = function () { $('c').textContent = w[8]; setTimeout(function () { $('c').textContent = w[7]; }, 2500); };
+    var old = function () { // the browsers inside other apps often refuse the clipboard API
+      var a = document.createElement('textarea'); a.value = web; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove();
+      if (ok) done(); else window.prompt(w[7], web);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(web).then(done, old); else old();
+  };
+  if (android) location.replace(target);
 })();
 </script>
 </body>
